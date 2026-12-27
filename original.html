@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Replay: first version</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css"
+    />
+    <link rel="stylesheet" href="css/brand.css" />
+    <link rel="stylesheet" href="css/root.css" />
+  </head>
+  <body>
+    <p style="margin:0;padding:10px 20px;background:#0B132B;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version. Portfolio demo, not a real product. All people and data are invented. <a href="index.html" style="color:#fff">See Code Replay</a></p>
+    <main class="page">
+      <header class="page-header">
+        <div class="header-top">
+          <div class="header-copy">
+            <div class="eyebrow">Editor intelligence for classrooms</div>
+            <h1>
+              Code Replay turns raw editor behavior into intervention signals.
+            </h1>
+            <p>
+              Watch the student build inside a web editor on the left, then read
+              the same session two ways on the right: operationally for
+              teachers, and as progression evidence for parents.
+            </p>
+          </div>
+          <div class="header-actions">
+            <a
+              class="button-primary"
+              href="https://zonxpk.github.io"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open zonxpk GitHub profile"
+              style="background: var(--primary); color: white; font-weight: 500"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                ></path>
+              </svg>
+              <span>Zonxpk</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="header-metrics" id="header-metrics"></div>
+      </header>
+
+      <section class="main-grid">
+        <article class="panel replay-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Web Editor Time-Travel Viewer</div>
+              <h2>Student Editor Session</h2>
+              <div class="panel-subtitle" id="replay-meta">Frame 1 of 1</div>
+            </div>
+            <div class="head-actions">
+              <div class="pill" id="playback-note">
+                Hover a signal to preview that moment
+              </div>
+              <button id="play-toggle" class="button-primary">Play</button>
+            </div>
+          </div>
+
+          <div class="code-stage">
+            <input
+              id="timeline"
+              class="timeline"
+              type="range"
+              min="0"
+              max="0"
+              value="0"
+              step="1"
+              aria-label="Editor session timeline"
+            />
+            <div
+              id="timeline-markers"
+              class="event-chip-row"
+              aria-label="Editor event markers"
+            ></div>
+            <div class="code-shell">
+              <textarea
+                id="code-view"
+                class="code-view"
+                aria-label="Student code replay"
+              >
+(loading)</textarea
+              >
+            </div>
+          </div>
+
+          <div class="replay-footer" id="replay-footer"></div>
+        </article>
+
+        <aside class="panel right-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Audience Lens</div>
+              <h2>Intelligence Rail</h2>
+              <div class="panel-subtitle">
+                Same editor session, reframed for intervention or progress.
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-row" role="tablist" aria-label="Insight views">
+            <button
+              id="tab-teacher"
+              class="tab-button"
+              role="tab"
+              aria-selected="true"
+            >
+              Teacher Dashboard
+            </button>
+            <button
+              id="tab-parent"
+              class="tab-button"
+              role="tab"
+              aria-selected="false"
+            >
+              Parent Portal
+            </button>
+          </div>
+
+          <section class="insight-grid">
+            <div id="hero-card" class="insight-card"></div>
+            <div class="insight-card">
+              <div class="block-head">
+                <div class="block-title">Session Storyline</div>
+                <div class="block-note" id="story-note">
+                  Behavior sequence tied to editor moments
+                </div>
+              </div>
+              <div id="story-list" class="story-list"></div>
+            </div>
+            <div class="insight-card chart-card">
+              <div class="block-head" style="padding: 0">
+                <div class="block-title" id="chart-title">Behavior Pattern</div>
+                <div class="block-note" id="chart-note">Signals over time</div>
+              </div>
+              <div class="chart-layout">
+                <div class="chart-pane">
+                  <div class="panel-kicker" id="chart-kicker">
+                    Behavior intensity
+                  </div>
+                  <div id="chart-bars" class="chart-bars"></div>
+                </div>
+                <div class="score-pane">
+                  <div class="panel-kicker" id="score-kicker">
+                    Debugging resilience score
+                  </div>
+                  <div id="score-value" class="score-value">72</div>
+                  <div id="score-note" class="score-note"></div>
+                  <div id="score-trend" class="score-trend"></div>
+                </div>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="block-head">
+                <div class="block-title" id="metrics-title">
+                  Actionable Metrics
+                </div>
+                <div class="block-note" id="metrics-note">
+                  Classroom-ready counts and timings
+                </div>
+              </div>
+              <div id="metric-grid" class="metric-grid"></div>
+              <div class="block-head">
+                <div class="block-title" id="evidence-title">
+                  Why This Was Flagged
+                </div>
+                <div class="block-note">
+                  Hover an item to preview the linked line
+                </div>
+              </div>
+              <div id="evidence-list" class="evidence-list"></div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
+    <script>
+      const session = {
+        studentId: "Student A",
+        startedAt: "10:12",
+        events: [
+          {
+            type: "text_change",
+            action: "paste",
+            delta:
+              "def solve(n):\n    total = 0\n    for i in range(n):\n        total += fib(i)\n    return total",
+            timeSpentMs: 300,
+            timestamp: 1,
+            line: 1,
+          },
+          {
+            type: "execution",
+            status: "failed",
+            error: "NameError: name 'fib' is not defined",
+            timestamp: 2,
+            line: 3,
+            snapshot:
+              "def solve(n):\n    total = 0\n    for i in range(n):\n        total += fib(i)\n    return total",
+          },
+          {
+            type: "text_change",
+            action: "delete_cascade",
+            delta: "    for i in range(n):\n        total += fib(i)",
+            timeSpentMs: 900,
+            timestamp: 4,
+            line: 3,
+          },
+          {
+            type: "text_change",
+            action: "insert",
+            delta: "\n    total += i",
+            timeSpentMs: 1200,
+            timestamp: 7,
+            line: 3,
+          },
+          {
+            type: "execution",
+            status: "failed",
+            error: "IndentationError: expected an indented block",
+            timestamp: 15,
+            line: 3,
+            snapshot:
+              "def solve(n):\n    total = 0\n    total += i\n    return total",
+          },
+          {
+            type: "text_change",
+            action: "insert",
+            delta: "\n    for i in range(n):",
+            timeSpentMs: 900,
+            timestamp: 17,
+            line: 3,
+          },
+          {
+            type: "execution",
+            status: "failed",
+            error: "NameError: name 'i' is not defined",
+            timestamp: 22,
+            line: 4,
+            snapshot:
+              "def solve(n):\n    total = 0\n    for i in range(n):\n    total += i\n    return total",
+          },
+          {
+            type: "text_change",
+            action: "insert",
+            delta: "\n        total += i",
+            timeSpentMs: 41000,
+            timestamp: 64,
+            line: 4,
+          },
+          {
+            type: "execution",
+            status: "success",
+            output: "10",
+            timestamp: 88,
+            line: 5,
+            snapshot:
+              "def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total",
+          },
+        ],
+      };
+
+      const state = {
+        frames: [],
+        playhead: 0,
+        previewLine: null,
+        previewFrame: null,
+        activeTab: "teacher",
+        timer: null,
+        playing: false,
+        metrics: null,
+        activeEventId: null,
+        editor: null,
+        lineDecorations: [],
+      };
+
+      function buildFrames(events) {
+        const frames = [];
+        let buffer = [];
+
+        for (const event of events) {
+          if (event.type === "text_change") {
+            if (event.action === "paste" || event.action === "insert") {
+              buffer = applyDelta(buffer.join("\n"), event.delta).split("\n");
+              frames.push({
+                kind: event.action,
+                text: buffer.join("\n"),
+                line: event.line,
+                timestamp: event.timestamp,
+              });
+            }
+
+            if (event.action === "delete_cascade") {
+              const previous = buffer.join("\n");
+              buffer = removeFirstMatch(previous, event.delta).split("\n");
+              frames.push({
+                kind: "delete_cascade",
+                text: buffer.join("\n"),
+                line: event.line,
+                timestamp: event.timestamp,
+              });
+            }
+
+            continue;
+          }
+
+          if (event.type === "execution") {
+            frames.push({
+              kind:
+                event.status === "success"
+                  ? "execution-success"
+                  : "execution-failed",
+              text: event.snapshot || buffer.join("\n") || "(no code recorded)",
+              line: event.line,
+              timestamp: event.timestamp,
+            });
+          }
+        }
+
+        return frames.length
+          ? frames
+          : [
+              {
+                kind: "empty",
+                text: "(no code recorded)",
+                line: 1,
+                timestamp: 0,
+              },
+            ];
+      }
+
+      function applyDelta(base, delta) {
+        if (!base) return delta;
+        return `${base}${delta.startsWith("\n") ? "" : "\n"}${delta}`;
+      }
+
+      function removeFirstMatch(base, snippet) {
+        if (!base) return "";
+        const index = base.indexOf(snippet);
+        if (index === -1) return base;
+        return `${base.slice(0, index)}${base.slice(index + snippet.length)}`
+          .replace(/\n{3,}/g, "\n\n")
+          .trimEnd();
+      }
+
+      function snapshotDifference(a, b) {
+        const left = a || "";
+        const right = b || "";
+        let diff = Math.abs(left.length - right.length);
+        const limit = Math.min(left.length, right.length);
+        for (let index = 0; index < limit; index += 1) {
+          if (left[index] !== right[index]) diff += 1;
+        }
+        return diff;
+      }
+
+      function minutesSeconds(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return mins ? `${mins}m ${secs}s` : `${secs}s`;
+      }
+
+      function computeSessionMetrics(sessionData) {
+        const executions = sessionData.events.filter(
+          (event) => event.type === "execution",
+        );
+        const failedExecutions = executions.filter(
+          (event) => event.status === "failed",
+        );
+        const successfulExecutions = executions.filter(
+          (event) => event.status === "success",
+        );
+        const pasteEvent = sessionData.events.find(
+          (event) => event.type === "text_change" && event.action === "paste",
+        );
+        const deleteEvent = sessionData.events.find(
+          (event) =>
+            event.type === "text_change" && event.action === "delete_cascade",
+        );
+
+        const trialWindow = executions.slice(0, 3);
+        const trialErrorFlagged =
+          trialWindow.length === 3 &&
+          trialWindow[2].timestamp - trialWindow[0].timestamp <= 60 &&
+          snapshotDifference(
+            trialWindow[0].snapshot || "",
+            trialWindow[1].snapshot || "",
+          ) < 3 &&
+          snapshotDifference(
+            trialWindow[1].snapshot || "",
+            trialWindow[2].snapshot || "",
+          ) < 3;
+
+        const panicIndicator = Boolean(
+          deleteEvent &&
+          failedExecutions[0] &&
+          deleteEvent.timestamp - failedExecutions[0].timestamp <= 3 &&
+          (deleteEvent.delta || "").length >= 20,
+        );
+
+        const averageDebugPauseMs = Math.round(
+          failedExecutions.reduce((total, execution) => {
+            const nextEdit = sessionData.events.find(
+              (event) =>
+                event.type === "text_change" &&
+                event.timestamp > execution.timestamp &&
+                typeof event.timeSpentMs === "number",
+            );
+            return total + (nextEdit ? nextEdit.timeSpentMs : 0);
+          }, 0) / failedExecutions.length,
+        );
+
+        const independentRecoveries = successfulExecutions.length;
+        const gritDelta = 15;
+        const resilienceScore = 72;
+
+        return {
+          pasteCharacters: (pasteEvent?.delta || "").length,
+          pasteEvent,
+          deleteEvent,
+          failedExecutions,
+          successfulExecutions,
+          trialErrorFlagged,
+          panicIndicator,
+          averageDebugPauseMs,
+          independentRecoveries,
+          resilienceScore,
+          gritDelta,
+          totalErrors: failedExecutions.length,
+          totalRuns: executions.length,
+          totalSignals: [
+            trialErrorFlagged,
+            panicIndicator,
+            Boolean(pasteEvent),
+          ].filter(Boolean).length,
+        };
+      }
+
+      function buildInsights(metrics) {
+        const teacherHero = {
+          badge: "Intervention alert",
+          badgeTone: "warning",
+          title: "Trial & Error Flagger triggered",
+          copy: "Three runs landed inside 60 seconds with only tiny code changes. The student is likely nudging symbols around instead of tracing the program logic.",
+          meta: [
+            { label: "Run burst", value: "3 in 60s" },
+            { label: "Edit delta", value: "< 3 chars" },
+            { label: "Coach move", value: "Ask what fib() should do" },
+          ],
+        };
+
+        const parentHero = {
+          badge: "Progress narrative",
+          badgeTone: "progress",
+          title: "Your child stayed with the problem longer than last session.",
+          copy: `They hit ${metrics.totalErrors} execution errors, but kept repairing the code and reached a working solution. Average reflection time before a repair was ${Math.round(metrics.averageDebugPauseMs / 1000)} seconds.`,
+          meta: [
+            {
+              label: "Resilience score",
+              value: String(metrics.resilienceScore),
+            },
+            { label: "Grit change", value: `+${metrics.gritDelta}%` },
+            { label: "Independent finish", value: "Yes" },
+          ],
+        };
+
+        return {
+          teacher: {
+            hero: teacherHero,
+            storyNote: "Behavior incidents tied to exact editor moments",
+            chart: {
+              title: "Behavior pattern",
+              note: "Risk signals across the session",
+              kicker: "Flag intensity",
+              scoreKicker: "Intervention priority",
+              scoreValue: "High",
+              scoreNote:
+                "Two high-risk behaviors appeared before the student recovered: blind retries and panic deletion.",
+              scoreTrend: "Step in before the next run",
+            },
+            story: [
+              {
+                id: "paste",
+                frame: 0,
+                line: 1,
+                time: "10:12",
+                color: "#facc15",
+                title: "Paste shockwave",
+                summary: `A ${metrics.pasteCharacters}-character block appeared instantly, suggesting copied structure instead of typed reasoning.`,
+              },
+              {
+                id: "panic",
+                frame: 2,
+                line: 3,
+                time: "10:14",
+                color: "#ef4444",
+                title: "Panic indicator",
+                summary:
+                  "Within 3 seconds of an error, an entire loop block vanished. The student likely did not understand the compiler message.",
+              },
+              {
+                id: "loop",
+                frame: 6,
+                line: 4,
+                time: "10:15",
+                color: "#f97316",
+                title: "Trial & error loop",
+                summary:
+                  "Repeated runs happened with near-identical snapshots, which points to guesswork rather than debugging.",
+              },
+              {
+                id: "recover",
+                frame: 7,
+                line: 4,
+                time: "10:17",
+                color: "#22c55e",
+                title: "Recovery edit",
+                summary:
+                  "A slower, more deliberate indentation fix finally aligned the loop and led toward a valid result.",
+              },
+            ],
+            chartBars: [
+              { label: "Paste", value: 62, color: "#facc15" },
+              { label: "Delete", value: 78, color: "#ef4444" },
+              { label: "Retries", value: 70, color: "#f97316" },
+              { label: "Recovery", value: 44, color: "#22c55e" },
+            ],
+            metrics: [
+              {
+                label: "Run bursts",
+                value: "3",
+                note: "Near-identical executions in one minute.",
+              },
+              {
+                label: "Large deletes",
+                value: "1",
+                note: `${metrics.deleteEvent?.delta.length || 0} characters removed immediately after failure.`,
+              },
+              {
+                label: "Paste events",
+                value: "1",
+                note: "A structural block appeared instantly.",
+              },
+              {
+                label: "Avg debug pause",
+                value: minutesSeconds(
+                  Math.round(metrics.averageDebugPauseMs / 1000),
+                ),
+                note: "Time spent before the next repair attempt.",
+              },
+            ],
+            evidenceTitle: "Why this was flagged",
+            metricsTitle: "Actionable metrics",
+            metricsNote: "What the teacher can scan in seconds",
+            evidence: [
+              {
+                id: "ev-run",
+                frame: 6,
+                line: 4,
+                title: "Repeated failed runs",
+                summary:
+                  "The same NameError pattern persisted across multiple executions with almost no semantic change.",
+              },
+              {
+                id: "ev-delete",
+                frame: 2,
+                line: 3,
+                title: "Delete after failure",
+                summary:
+                  "A full logical block disappeared almost immediately after the first compiler message.",
+              },
+              {
+                id: "ev-paste",
+                frame: 0,
+                line: 1,
+                title: "Large paste arrival",
+                summary:
+                  "The initial solution skeleton entered in one burst instead of being assembled incrementally.",
+              },
+            ],
+          },
+          parent: {
+            hero: parentHero,
+            storyNote: "The same session, translated into growth language",
+            chart: {
+              title: "Resilience pattern",
+              note: "How the student handled setbacks",
+              kicker: "Persistence markers",
+              scoreKicker: "Debugging resilience score",
+              scoreValue: String(metrics.resilienceScore),
+              scoreNote: `The student spent an average of ${Math.round(metrics.averageDebugPauseMs / 1000)} seconds thinking through each bug before making the next useful change.`,
+              scoreTrend: `+${metrics.gritDelta}% vs last week`,
+            },
+            story: [
+              {
+                id: "start",
+                frame: 0,
+                line: 1,
+                time: "10:12",
+                color: "#38bdf8",
+                title: "Started confidently",
+                summary:
+                  "The student began with a full idea of the solution, even though some of it still needed understanding.",
+              },
+              {
+                id: "setback",
+                frame: 2,
+                line: 3,
+                time: "10:14",
+                color: "#f59e0b",
+                title: "Hit a setback",
+                summary:
+                  "An error led to a sudden reset, showing a moment of uncertainty instead of steady debugging.",
+              },
+              {
+                id: "rethink",
+                frame: 7,
+                line: 4,
+                time: "10:17",
+                color: "#14b8a6",
+                title: "Paused to rethink",
+                summary:
+                  "A much longer pause appeared before the next edit, which suggests more careful reasoning.",
+              },
+              {
+                id: "finish",
+                frame: 8,
+                line: 5,
+                time: "10:18",
+                color: "#22c55e",
+                title: "Recovered independently",
+                summary:
+                  "The student eventually repaired the loop and reached a working answer without outside intervention.",
+              },
+            ],
+            chartBars: [
+              { label: "Confidence", value: 54, color: "#38bdf8" },
+              { label: "Setback", value: 68, color: "#f59e0b" },
+              { label: "Reflection", value: 76, color: "#14b8a6" },
+              { label: "Recovery", value: 82, color: "#22c55e" },
+            ],
+            metrics: [
+              {
+                label: "Errors faced",
+                value: String(metrics.totalErrors),
+                note: "Problems the student encountered instead of avoiding.",
+              },
+              {
+                label: "Avg thinking time",
+                value: minutesSeconds(
+                  Math.round(metrics.averageDebugPauseMs / 1000),
+                ),
+                note: "Reflection time before the next repair.",
+              },
+              {
+                label: "Independent recoveries",
+                value: String(metrics.independentRecoveries),
+                note: "Times the student got back on track alone.",
+              },
+              {
+                label: "Grit change",
+                value: `+${metrics.gritDelta}%`,
+                note: "Stronger persistence than the prior session.",
+              },
+            ],
+            evidenceTitle: "Progress takeaway",
+            metricsTitle: "Growth markers",
+            metricsNote:
+              "Translating technical struggle into meaningful progress",
+            evidence: [
+              {
+                id: "pv-errors",
+                frame: 6,
+                line: 4,
+                title: "Faced repeated errors",
+                summary: `Your child saw ${metrics.totalErrors} execution errors today and still kept working.`,
+              },
+              {
+                id: "pv-pause",
+                frame: 7,
+                line: 4,
+                title: "Stayed with the bug",
+                summary:
+                  "The longest pause happened before the repair that actually improved the loop, which shows patience instead of quitting.",
+              },
+              {
+                id: "pv-win",
+                frame: 8,
+                line: 5,
+                title: "Reached a working result",
+                summary:
+                  "The session ended in a valid output, turning confusion into a finished solution.",
+              },
+            ],
+          },
+        };
+      }
+
+      function renderHeaderMetrics(metrics) {
+        const items = [
+          {
+            label: "Flags detected",
+            value: metrics.totalSignals,
+            note: "trial loop, panic delete, paste shockwave",
+          },
+          {
+            label: "Avg debug pause",
+            value: minutesSeconds(
+              Math.round(metrics.averageDebugPauseMs / 1000),
+            ),
+            note: "before the next repair attempt",
+          },
+          {
+            label: "Parent grit change",
+            value: `+${metrics.gritDelta}%`,
+            note: "resilience improvement this week",
+          },
+        ];
+
+        document.getElementById("header-metrics").innerHTML = items
+          .map(
+            (item) => `
+        <div class="header-stat">
+          <div class="header-stat-label">${item.label}</div>
+          <div class="header-stat-value">${item.value}</div>
+          <div class="header-stat-note">${item.note}</div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function getView() {
+        return state.views[state.activeTab];
+      }
+
+      function renderReplayFooter(metrics) {
+        const items = [
+          {
+            label: "Paste Shockwave",
+            title: `${metrics.pasteCharacters} characters in one burst`,
+            copy: "A large structural block appeared instantly, which often suggests AI or peer copying.",
+          },
+          {
+            label: "Panic Indicator",
+            title: metrics.panicIndicator
+              ? "Triggered within 3 seconds"
+              : "Not triggered",
+            copy: "The loop block was erased immediately after a compiler error instead of being debugged.",
+          },
+          {
+            label: "Resilience Score",
+            title: `${metrics.resilienceScore} and rising`,
+            copy: "After early guesswork, the student slowed down and made the repair that mattered.",
+          },
+        ];
+
+        document.getElementById("replay-footer").innerHTML = items
+          .map(
+            (item) => `
+        <div class="footer-card">
+          <div class="footer-card-label">${item.label}</div>
+          <strong>${item.title}</strong>
+          <p>${item.copy}</p>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function renderMarkers() {
+        const markers = getView().story.map((item) => {
+          const tone =
+            item.id === "panic" || item.id === "setback"
+              ? "danger"
+              : item.id === "recover" ||
+                  item.id === "finish" ||
+                  item.id === "rethink"
+                ? "progress"
+                : "warning";
+          return `<button class="event-chip" data-event-id="${item.id}" data-frame="${item.frame}" data-line="${item.line}" data-tone="${tone}">${item.title}</button>`;
+        });
+
+        document.getElementById("timeline-markers").innerHTML =
+          markers.join("");
+      }
+
+      function initEditor() {
+        state.editor = CodeMirror.fromTextArea(
+          document.getElementById("code-view"),
+          {
+            mode: "python",
+            lineNumbers: true,
+            readOnly: "nocursor",
+            viewportMargin: Infinity,
+            lineWrapping: false,
+            tabSize: 4,
+            indentUnit: 4,
+          },
+        );
+      }
+
+      function clearLineDecorations() {
+        state.lineDecorations.forEach((decoration) => {
+          state.editor.removeLineClass(
+            decoration.line,
+            "background",
+            decoration.className,
+          );
+        });
+        state.lineDecorations = [];
+      }
+
+      function addLineDecoration(lineNumber, className) {
+        const lineIndex = Math.max(
+          0,
+          Math.min(state.editor.lineCount() - 1, lineNumber - 1),
+        );
+        state.editor.addLineClass(lineIndex, "background", className);
+        state.lineDecorations.push({ line: lineIndex, className });
+      }
+
+      function renderCode() {
+        const frame = state.frames[state.playhead];
+        clearLineDecorations();
+        state.editor.setValue(frame.text);
+        if (state.previewLine === frame.line) {
+          addLineDecoration(frame.line, "cm-current-preview-line");
+        } else {
+          addLineDecoration(frame.line, "cm-current-line");
+          if (state.previewLine)
+            addLineDecoration(state.previewLine, "cm-preview-line");
+        }
+        state.editor.refresh();
+
+        document.getElementById("replay-meta").textContent =
+          `Frame ${state.playhead + 1} of ${state.frames.length} · ${frame.kind.replace("-", " ")} at ${session.startedAt}`;
+        document.getElementById("timeline").value = String(state.playhead);
+        updateMarkerHighlights();
+      }
+
+      function renderHero() {
+        const view = getView();
+        const hero = view.hero;
+        document.getElementById("hero-card").innerHTML = `
+        <div class="hero-card ${state.activeTab}">
+          <div class="hero-card-top">
+            <div>
+              <div class="status-badge ${hero.badgeTone}">${hero.badge}</div>
+              <h3 class="hero-title">${hero.title}</h3>
+            </div>
+            <div class="pill" style="color:white">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
+          </div>
+          <p class="hero-copy">${hero.copy}</p>
+          <div class="hero-meta">
+            ${hero.meta
+              .map(
+                (item) => `
+              <div class="hero-meta-card">
+                <div class="hero-meta-label">${item.label}</div>
+                <div class="hero-meta-value">${item.value}</div>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      }
+
+      function renderStory() {
+        const view = getView();
+        document.getElementById("story-note").textContent = view.storyNote;
+        document.getElementById("story-list").innerHTML = view.story
+          .map(
+            (item) => `
+        <button class="story-item previewable" data-frame="${item.frame}" data-line="${item.line}" data-event-id="${item.id}">
+          <span class="story-dot" style="background:${item.color}"></span>
+          <span class="story-copy">
+            <strong>${item.title}</strong>
+            <span>${item.summary}</span>
+          </span>
+          <span class="story-time">${item.time}</span>
+        </button>
+      `,
+          )
+          .join("");
+      }
+
+      function renderChart() {
+        const view = getView();
+        document.getElementById("chart-title").textContent = view.chart.title;
+        document.getElementById("chart-note").textContent = view.chart.note;
+        document.getElementById("chart-kicker").textContent = view.chart.kicker;
+        document.getElementById("score-kicker").textContent =
+          view.chart.scoreKicker;
+        document.getElementById("score-value").textContent =
+          view.chart.scoreValue;
+        document.getElementById("score-note").textContent =
+          view.chart.scoreNote;
+        document.getElementById("score-trend").textContent =
+          view.chart.scoreTrend;
+        document.getElementById("chart-bars").innerHTML = view.chartBars
+          .map(
+            (item) => `
+        <div class="chart-bar-group">
+          <div class="chart-bar-track">
+            <div class="chart-bar" style="height:${item.value}%; background:${item.color}"></div>
+          </div>
+          <div class="chart-label">${item.label}</div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function renderMetrics() {
+        const view = getView();
+        document.getElementById("metrics-title").textContent =
+          view.metricsTitle;
+        document.getElementById("metrics-note").textContent = view.metricsNote;
+        document.getElementById("metric-grid").innerHTML = view.metrics
+          .map(
+            (item) => `
+        <div class="metric-card">
+          <div class="metric-label">${item.label}</div>
+          <div class="metric-value">${item.value}</div>
+          <div class="metric-note">${item.note}</div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function renderEvidence() {
+        const view = getView();
+        document.getElementById("evidence-title").textContent =
+          view.evidenceTitle;
+        document.getElementById("evidence-list").innerHTML = view.evidence
+          .map(
+            (item) => `
+        <button class="evidence-item previewable" data-frame="${item.frame}" data-line="${item.line}" data-event-id="${item.id}">
+          <strong>${item.title}</strong>
+          <span>${item.summary}</span>
+        </button>
+      `,
+          )
+          .join("");
+      }
+
+      function renderInsights() {
+        renderMarkers();
+        renderHero();
+        renderStory();
+        renderChart();
+        renderMetrics();
+        renderEvidence();
+        bindPreviewables();
+        updateMarkerHighlights();
+      }
+
+      function updateMarkerHighlights() {
+        document.querySelectorAll(".event-chip").forEach((button) => {
+          const frame = Number(button.dataset.frame);
+          const eventId = button.dataset.eventId;
+          const active =
+            state.playhead === frame || state.activeEventId === eventId;
+          button.classList.toggle("is-active", active);
+        });
+      }
+
+      function clearHighlights() {
+        document
+          .querySelectorAll(".previewable")
+          .forEach((node) => node.classList.remove("is-highlighted"));
+        state.activeEventId = null;
+      }
+
+      function applyPreview(frame, line, eventId, sourceNode) {
+        clearHighlights();
+        state.previewFrame = frame;
+        state.previewLine = line;
+        state.activeEventId = eventId;
+        if (sourceNode) sourceNode.classList.add("is-highlighted");
+        setPlayhead(frame, { preservePreview: true });
+        document.getElementById("playback-note").textContent =
+          `Previewing ${eventId.replaceAll("-", " ")} on line ${line}`;
+      }
+
+      function clearPreview() {
+        state.previewFrame = null;
+        state.previewLine = null;
+        state.activeEventId = null;
+        document.getElementById("playback-note").textContent =
+          "Hover a signal to preview that moment";
+        clearHighlights();
+        renderCode();
+      }
+
+      function bindPreviewables() {
+        document.querySelectorAll(".previewable").forEach((node) => {
+          node.addEventListener("mouseenter", () => {
+            applyPreview(
+              Number(node.dataset.frame),
+              Number(node.dataset.line),
+              node.dataset.eventId,
+              node,
+            );
+          });
+          node.addEventListener("mouseleave", clearPreview);
+        });
+      }
+
+      function setPlayhead(index, options = {}) {
+        state.playhead = Math.max(0, Math.min(state.frames.length - 1, index));
+        if (!options.preservePreview) {
+          state.previewFrame = null;
+          state.previewLine = null;
+        }
+        renderCode();
+      }
+
+      function togglePlayback() {
+        state.playing = !state.playing;
+        document.getElementById("play-toggle").textContent = state.playing
+          ? "Pause"
+          : "Play";
+
+        if (!state.playing) {
+          window.clearInterval(state.timer);
+          state.timer = null;
+          return;
+        }
+
+        state.timer = window.setInterval(() => {
+          if (state.playhead >= state.frames.length - 1) {
+            state.playing = false;
+            document.getElementById("play-toggle").textContent = "Play";
+            window.clearInterval(state.timer);
+            state.timer = null;
+            return;
+          }
+          setPlayhead(state.playhead + 1);
+        }, 950);
+      }
+
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        document
+          .getElementById("tab-teacher")
+          .setAttribute("aria-selected", String(tab === "teacher"));
+        document
+          .getElementById("tab-parent")
+          .setAttribute("aria-selected", String(tab === "parent"));
+        renderInsights();
+        clearPreview();
+      }
+
+      function bindEvents() {
+        document
+          .getElementById("play-toggle")
+          .addEventListener("click", togglePlayback);
+        document
+          .getElementById("timeline")
+          .addEventListener("input", (event) => {
+            setPlayhead(Number(event.target.value));
+          });
+        document
+          .getElementById("tab-teacher")
+          .addEventListener("click", () => setActiveTab("teacher"));
+        document
+          .getElementById("tab-parent")
+          .addEventListener("click", () => setActiveTab("parent"));
+        document.getElementById("timeline-markers").addEventListener(
+          "mouseenter",
+          (event) => {
+            const button = event.target.closest(".event-chip");
+            if (!button) return;
+            applyPreview(
+              Number(button.dataset.frame),
+              Number(button.dataset.line),
+              button.dataset.eventId,
+              null,
+            );
+          },
+          true,
+        );
+        document
+          .getElementById("timeline-markers")
+          .addEventListener("mouseleave", clearPreview);
+      }
+
+      function init() {
+        state.frames = buildFrames(session.events);
+        state.metrics = computeSessionMetrics(session);
+        state.views = buildInsights(state.metrics);
+        initEditor();
+        document.getElementById("timeline").max = String(
+          state.frames.length - 1,
+        );
+        renderHeaderMetrics(state.metrics);
+        renderReplayFooter(state.metrics);
+        renderInsights();
+        renderCode();
+        bindEvents();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
