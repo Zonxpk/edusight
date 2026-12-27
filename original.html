@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/root.css" />
   </head>
   <body>
-    <p style="margin:0;padding:10px 20px;background:#0B132B;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">First version. Portfolio demo, not a real product. All people and data are invented. <a href="index.html" style="color:#fff">See Code Replay</a></p>
+    <p style="margin:0;padding:10px 20px;background:#0B132B;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">Portfolio demo, not a real product. All people and data are invented. <a href="index.html" style="color:#fff">Short version</a></p>
     <main class="page">
       <header class="page-header">
         <div class="header-top">
@@ -353,15 +353,10 @@
           .trimEnd();
       }
 
-      function snapshotDifference(a, b) {
-        const left = a || "";
-        const right = b || "";
-        let diff = Math.abs(left.length - right.length);
-        const limit = Math.min(left.length, right.length);
-        for (let index = 0; index < limit; index += 1) {
-          if (left[index] !== right[index]) diff += 1;
-        }
-        return diff;
+      // How many lines the later run has that the earlier run did not.
+      function newLines(before, after) {
+        const had = (before || "").split("\n");
+        return (after || "").split("\n").filter((line) => !had.includes(line)).length;
       }
 
       function minutesSeconds(seconds) {
@@ -392,14 +387,8 @@
         const trialErrorFlagged =
           trialWindow.length === 3 &&
           trialWindow[2].timestamp - trialWindow[0].timestamp <= 60 &&
-          snapshotDifference(
-            trialWindow[0].snapshot || "",
-            trialWindow[1].snapshot || "",
-          ) < 3 &&
-          snapshotDifference(
-            trialWindow[1].snapshot || "",
-            trialWindow[2].snapshot || "",
-          ) < 3;
+          newLines(trialWindow[0].snapshot, trialWindow[1].snapshot) <= 1 &&
+          newLines(trialWindow[1].snapshot, trialWindow[2].snapshot) <= 1;
 
         const panicIndicator = Boolean(
           deleteEvent &&
@@ -454,7 +443,7 @@
           copy: "Three runs landed inside 60 seconds with only tiny code changes. The student is likely nudging symbols around instead of tracing the program logic.",
           meta: [
             { label: "Run burst", value: "3 in 60s" },
-            { label: "Edit delta", value: "< 3 chars" },
+            { label: "Edit delta", value: "1 line a run" },
             { label: "Coach move", value: "Ask what fib() should do" },
           ],
         };
@@ -859,7 +848,7 @@
               <div class="status-badge ${hero.badgeTone}">${hero.badge}</div>
               <h3 class="hero-title">${hero.title}</h3>
             </div>
-            <div class="pill" style="color:white">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
+            <div class="pill" style="${state.activeTab === "teacher" ? "" : "color:white"}">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
           </div>
           <p class="hero-copy">${hero.copy}</p>
           <div class="hero-meta">
