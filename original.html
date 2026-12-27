@@ -3,84 +3,88 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Code Replay: first version</title>
+    <title>EduSight: session review</title>
+    <meta name="description" content="EduSight, student monitoring for a coding academy. Replay a coding session, then read it as a teacher or as a parent. Portfolio demo with invented data." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css"
     />
-    <link rel="stylesheet" href="css/brand.css" />
     <link rel="stylesheet" href="css/root.css" />
   </head>
   <body>
-    <p style="margin:0;padding:10px 20px;background:#0B132B;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center">Portfolio demo, not a real product. All people and data are invented. <a href="index.html" style="color:#fff">Short version</a></p>
-    <main class="page">
-      <header class="page-header">
-        <div class="header-top">
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="original.html" aria-label="EduSight">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="currentColor" />
+            <path d="M7 9h9M7 14h5M7 19h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="19.5" cy="16.5" r="3.4" fill="#7ee0c3" />
+          </svg>
+          <span>EduSight</span>
+        </a>
+
+        <nav class="side-nav" aria-label="EduSight">
+          <a href="original.html" aria-current="page">Session review</a>
+          <a href="demo.html">Record your typing</a>
+          <a href="index.html">How it works</a>
+        </nav>
+
+        <nav class="side-nav side-sections" aria-label="In this session">
+          <p>In this session</p>
+          <a href="#editor">Editor</a>
+          <a href="#storyline">Storyline</a>
+          <a href="#pattern">Pattern</a>
+          <a href="#metrics">Metrics</a>
+          <a href="#evidence">Evidence</a>
+        </nav>
+
+        <p class="side-note">
+          Portfolio demo, not a real product. All people and data are invented.
+        </p>
+      </aside>
+
+      <main class="page">
+        <header class="page-header">
           <div class="header-copy">
-            <div class="eyebrow">Editor intelligence for classrooms</div>
-            <h1>
-              Code Replay turns raw editor behavior into intervention signals.
-            </h1>
+            <h1>Student A, 10:12 session</h1>
             <p>
-              Watch the student build inside a web editor on the left, then read
-              the same session two ways on the right: operationally for
-              teachers, and as progression evidence for parents.
+              Watch the code being built, then read the same session as a
+              teacher or as a parent.
             </p>
           </div>
-          <div class="header-actions">
-            <a
-              class="button-primary"
-              href="https://zonxpk.github.io"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open zonxpk GitHub profile"
-              style="background: var(--primary); color: white; font-weight: 500"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
+          <a
+            class="button-secondary"
+            href="https://zonxpk.github.io"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Zonxpk, opens the portfolio in a new tab"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path
                   d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
                 ></path>
               </svg>
-              <span>Zonxpk</span>
-            </a>
-          </div>
-        </div>
+            <span>Zonxpk</span>
+          </a>
+        </header>
 
         <div class="header-metrics" id="header-metrics"></div>
-      </header>
 
-      <section class="main-grid">
-        <article class="panel replay-panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-kicker">Web Editor Time-Travel Viewer</div>
-              <h2>Student Editor Session</h2>
-              <div class="panel-subtitle" id="replay-meta">Frame 1 of 1</div>
-            </div>
-            <div class="head-actions">
+        <section class="main-grid">
+          <article class="panel replay-panel" id="editor">
+            <div class="panel-head">
+              <div>
+                <h2>Student editor session</h2>
+                <div class="panel-subtitle" id="replay-meta">Frame 1 of 1</div>
+              </div>
               <div class="pill" id="playback-note">
                 Hover a signal to preview that moment
               </div>
-              <button id="play-toggle" class="button-primary">Play</button>
             </div>
-          </div>
 
-          <div class="code-stage">
-            <input
-              id="timeline"
-              class="timeline"
-              type="range"
-              min="0"
-              max="0"
-              value="0"
-              step="1"
-              aria-label="Editor session timeline"
-            />
-            <div
-              id="timeline-markers"
-              class="event-chip-row"
-              aria-label="Editor event markers"
-            ></div>
             <div class="code-shell">
               <textarea
                 id="code-view"
@@ -90,98 +94,110 @@
 (loading)</textarea
               >
             </div>
-          </div>
 
-          <div class="replay-footer" id="replay-footer"></div>
-        </article>
-
-        <aside class="panel right-panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-kicker">Audience Lens</div>
-              <h2>Intelligence Rail</h2>
-              <div class="panel-subtitle">
-                Same editor session, reframed for intervention or progress.
-              </div>
+            <div class="transport">
+              <button id="play-toggle" class="button-primary" data-state="paused">Play</button>
+              <input
+                id="timeline"
+                class="timeline"
+                type="range"
+                min="0"
+                max="0"
+                value="0"
+                step="1"
+                aria-label="Editor session timeline"
+              />
             </div>
-          </div>
+            <div
+              id="timeline-markers"
+              class="event-chip-row"
+              role="group"
+              aria-label="Editor event markers"
+            ></div>
 
-          <div class="tab-row" role="tablist" aria-label="Insight views">
-            <button
-              id="tab-teacher"
-              class="tab-button"
-              role="tab"
-              aria-selected="true"
-            >
-              Teacher Dashboard
-            </button>
-            <button
-              id="tab-parent"
-              class="tab-button"
-              role="tab"
-              aria-selected="false"
-            >
-              Parent Portal
-            </button>
-          </div>
+            <div class="replay-footer" id="replay-footer"></div>
+          </article>
 
-          <section class="insight-grid">
-            <div id="hero-card" class="insight-card"></div>
-            <div class="insight-card">
-              <div class="block-head">
-                <div class="block-title">Session Storyline</div>
-                <div class="block-note" id="story-note">
-                  Behavior sequence tied to editor moments
-                </div>
-              </div>
-              <div id="story-list" class="story-list"></div>
+          <div class="right-panel">
+            <div class="tab-row" role="tablist" aria-label="Insight views">
+              <button
+                id="tab-teacher"
+                class="tab-button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="insights"
+              >
+                Teacher dashboard
+              </button>
+              <button
+                id="tab-parent"
+                class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="insights"
+              >
+                Parent portal
+              </button>
             </div>
-            <div class="insight-card chart-card">
-              <div class="block-head" style="padding: 0">
-                <div class="block-title" id="chart-title">Behavior Pattern</div>
-                <div class="block-note" id="chart-note">Signals over time</div>
-              </div>
-              <div class="chart-layout">
-                <div class="chart-pane">
-                  <div class="panel-kicker" id="chart-kicker">
-                    Behavior intensity
+
+            <section class="insight-grid" id="insights" role="tabpanel" aria-labelledby="tab-teacher">
+              <div id="hero-card"></div>
+
+              <div class="panel" id="storyline">
+                <div class="block-head">
+                  <h2>Session storyline</h2>
+                  <div class="block-note" id="story-note">
+                    Behavior sequence tied to editor moments
                   </div>
-                  <div id="chart-bars" class="chart-bars"></div>
                 </div>
-                <div class="score-pane">
-                  <div class="panel-kicker" id="score-kicker">
-                    Debugging resilience score
+                <div id="story-list" class="story-list"></div>
+              </div>
+
+              <div class="panel" id="pattern">
+                <div class="block-head">
+                  <h2 id="chart-title">Behavior pattern</h2>
+                  <div class="block-note" id="chart-note">Signals over time</div>
+                </div>
+                <div class="chart-layout">
+                  <div class="chart-pane">
+                    <div class="kicker" id="chart-kicker">Behavior intensity</div>
+                    <div id="chart-bars" class="chart-bars"></div>
                   </div>
-                  <div id="score-value" class="score-value">72</div>
-                  <div id="score-note" class="score-note"></div>
-                  <div id="score-trend" class="score-trend"></div>
+                  <div class="score-pane">
+                    <div class="kicker" id="score-kicker">
+                      Debugging resilience score
+                    </div>
+                    <div id="score-value" class="score-value">72</div>
+                    <div id="score-trend" class="score-trend"></div>
+                    <div id="score-note" class="score-note"></div>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="insight-card">
-              <div class="block-head">
-                <div class="block-title" id="metrics-title">
-                  Actionable Metrics
+
+              <div class="panel" id="metrics">
+                <div class="block-head">
+                  <h2 id="metrics-title">Actionable metrics</h2>
+                  <div class="block-note" id="metrics-note">
+                    Classroom-ready counts and timings
+                  </div>
                 </div>
-                <div class="block-note" id="metrics-note">
-                  Classroom-ready counts and timings
-                </div>
+                <div id="metric-grid" class="metric-grid"></div>
               </div>
-              <div id="metric-grid" class="metric-grid"></div>
-              <div class="block-head">
-                <div class="block-title" id="evidence-title">
-                  Why This Was Flagged
+
+              <div class="panel" id="evidence">
+                <div class="block-head">
+                  <h2 id="evidence-title">Why this was flagged</h2>
+                  <div class="block-note">
+                    Hover an item to preview the linked line
+                  </div>
                 </div>
-                <div class="block-note">
-                  Hover an item to preview the linked line
-                </div>
+                <div id="evidence-list" class="evidence-list"></div>
               </div>
-              <div id="evidence-list" class="evidence-list"></div>
-            </div>
-          </section>
-        </aside>
-      </section>
-    </main>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
@@ -483,7 +499,7 @@
                 frame: 0,
                 line: 1,
                 time: "10:12",
-                color: "#facc15",
+                color: "#d9a214",
                 title: "Paste shockwave",
                 summary: `A ${metrics.pasteCharacters}-character block appeared instantly, suggesting copied structure instead of typed reasoning.`,
               },
@@ -492,7 +508,7 @@
                 frame: 2,
                 line: 3,
                 time: "10:14",
-                color: "#ef4444",
+                color: "#d64545",
                 title: "Panic indicator",
                 summary:
                   "Within 3 seconds of an error, an entire loop block vanished. The student likely did not understand the compiler message.",
@@ -502,7 +518,7 @@
                 frame: 6,
                 line: 4,
                 time: "10:15",
-                color: "#f97316",
+                color: "#e07b39",
                 title: "Trial & error loop",
                 summary:
                   "Repeated runs happened with near-identical snapshots, which points to guesswork rather than debugging.",
@@ -512,17 +528,17 @@
                 frame: 7,
                 line: 4,
                 time: "10:17",
-                color: "#22c55e",
+                color: "#1f9d6b",
                 title: "Recovery edit",
                 summary:
                   "A slower, more deliberate indentation fix finally aligned the loop and led toward a valid result.",
               },
             ],
             chartBars: [
-              { label: "Paste", value: 62, color: "#facc15" },
-              { label: "Delete", value: 78, color: "#ef4444" },
-              { label: "Retries", value: 70, color: "#f97316" },
-              { label: "Recovery", value: 44, color: "#22c55e" },
+              { label: "Paste", value: 62, color: "#d9a214" },
+              { label: "Delete", value: 78, color: "#d64545" },
+              { label: "Retries", value: 70, color: "#e07b39" },
+              { label: "Recovery", value: 44, color: "#1f9d6b" },
             ],
             metrics: [
               {
@@ -596,7 +612,7 @@
                 frame: 0,
                 line: 1,
                 time: "10:12",
-                color: "#38bdf8",
+                color: "#3b82c4",
                 title: "Started confidently",
                 summary:
                   "The student began with a full idea of the solution, even though some of it still needed understanding.",
@@ -606,7 +622,7 @@
                 frame: 2,
                 line: 3,
                 time: "10:14",
-                color: "#f59e0b",
+                color: "#d9a214",
                 title: "Hit a setback",
                 summary:
                   "An error led to a sudden reset, showing a moment of uncertainty instead of steady debugging.",
@@ -616,7 +632,7 @@
                 frame: 7,
                 line: 4,
                 time: "10:17",
-                color: "#14b8a6",
+                color: "#1b9aa0",
                 title: "Paused to rethink",
                 summary:
                   "A much longer pause appeared before the next edit, which suggests more careful reasoning.",
@@ -626,17 +642,17 @@
                 frame: 8,
                 line: 5,
                 time: "10:18",
-                color: "#22c55e",
+                color: "#1f9d6b",
                 title: "Recovered independently",
                 summary:
                   "The student eventually repaired the loop and reached a working answer without outside intervention.",
               },
             ],
             chartBars: [
-              { label: "Confidence", value: 54, color: "#38bdf8" },
-              { label: "Setback", value: 68, color: "#f59e0b" },
-              { label: "Reflection", value: 76, color: "#14b8a6" },
-              { label: "Recovery", value: 82, color: "#22c55e" },
+              { label: "Confidence", value: 54, color: "#3b82c4" },
+              { label: "Setback", value: 68, color: "#d9a214" },
+              { label: "Reflection", value: 76, color: "#1b9aa0" },
+              { label: "Recovery", value: 82, color: "#1f9d6b" },
             ],
             metrics: [
               {
@@ -833,8 +849,13 @@
         state.editor.refresh();
 
         document.getElementById("replay-meta").textContent =
-          `Frame ${state.playhead + 1} of ${state.frames.length} · ${frame.kind.replace("-", " ")} at ${session.startedAt}`;
-        document.getElementById("timeline").value = String(state.playhead);
+          `Frame ${state.playhead + 1} of ${state.frames.length} · ${frame.kind.replace(/[-_]/g, " ")} at ${session.startedAt}`;
+        const timeline = document.getElementById("timeline");
+        timeline.value = String(state.playhead);
+        timeline.style.setProperty(
+          "--fill",
+          `${(state.playhead / Math.max(1, state.frames.length - 1)) * 100}%`,
+        );
         updateMarkerHighlights();
       }
 
@@ -848,7 +869,7 @@
               <div class="status-badge ${hero.badgeTone}">${hero.badge}</div>
               <h3 class="hero-title">${hero.title}</h3>
             </div>
-            <div class="pill" style="${state.activeTab === "teacher" ? "" : "color:white"}">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
+            <div class="hero-state">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
           </div>
           <p class="hero-copy">${hero.copy}</p>
           <div class="hero-meta">
@@ -904,7 +925,7 @@
             (item) => `
         <div class="chart-bar-group">
           <div class="chart-bar-track">
-            <div class="chart-bar" style="height:${item.value}%; background:${item.color}"></div>
+            <div class="chart-bar" style="height:${item.value}%; background:${item.color}"><span>${item.value}</span></div>
           </div>
           <div class="chart-label">${item.label}</div>
         </div>
@@ -998,15 +1019,17 @@
 
       function bindPreviewables() {
         document.querySelectorAll(".previewable").forEach((node) => {
-          node.addEventListener("mouseenter", () => {
+          const preview = () =>
             applyPreview(
               Number(node.dataset.frame),
               Number(node.dataset.line),
               node.dataset.eventId,
               node,
             );
-          });
+          node.addEventListener("mouseenter", preview);
+          node.addEventListener("focus", preview);
           node.addEventListener("mouseleave", clearPreview);
+          node.addEventListener("blur", clearPreview);
         });
       }
 
@@ -1019,11 +1042,15 @@
         renderCode();
       }
 
+      function labelPlayButton() {
+        const button = document.getElementById("play-toggle");
+        button.textContent = state.playing ? "Pause" : "Play";
+        button.dataset.state = state.playing ? "playing" : "paused";
+      }
+
       function togglePlayback() {
         state.playing = !state.playing;
-        document.getElementById("play-toggle").textContent = state.playing
-          ? "Pause"
-          : "Play";
+        labelPlayButton();
 
         if (!state.playing) {
           window.clearInterval(state.timer);
@@ -1034,7 +1061,7 @@
         state.timer = window.setInterval(() => {
           if (state.playhead >= state.frames.length - 1) {
             state.playing = false;
-            document.getElementById("play-toggle").textContent = "Play";
+            labelPlayButton();
             window.clearInterval(state.timer);
             state.timer = null;
             return;
@@ -1051,6 +1078,9 @@
         document
           .getElementById("tab-parent")
           .setAttribute("aria-selected", String(tab === "parent"));
+        document
+          .getElementById("insights")
+          .setAttribute("aria-labelledby", `tab-${tab}`);
         renderInsights();
         clearPreview();
       }
@@ -1070,23 +1100,21 @@
         document
           .getElementById("tab-parent")
           .addEventListener("click", () => setActiveTab("parent"));
-        document.getElementById("timeline-markers").addEventListener(
-          "mouseenter",
-          (event) => {
-            const button = event.target.closest(".event-chip");
-            if (!button) return;
-            applyPreview(
-              Number(button.dataset.frame),
-              Number(button.dataset.line),
-              button.dataset.eventId,
-              null,
-            );
-          },
-          true,
-        );
-        document
-          .getElementById("timeline-markers")
-          .addEventListener("mouseleave", clearPreview);
+        const markers = document.getElementById("timeline-markers");
+        const previewMarker = (event) => {
+          const button = event.target.closest(".event-chip");
+          if (!button) return;
+          applyPreview(
+            Number(button.dataset.frame),
+            Number(button.dataset.line),
+            button.dataset.eventId,
+            null,
+          );
+        };
+        markers.addEventListener("mouseenter", previewMarker, true);
+        markers.addEventListener("focusin", previewMarker);
+        markers.addEventListener("mouseleave", clearPreview);
+        markers.addEventListener("focusout", clearPreview);
       }
 
       function init() {

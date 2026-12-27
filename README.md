@@ -1,8 +1,8 @@
-# Code Replay
+# EduSight
 
-This is a portfolio demo, not a real product. All people and data are invented. It was first called EduSight; that version is kept in `original.html`.
+This is a portfolio demo, not a real product. All people and data are invented. The dashboard is `original.html`.
 
-**Editor intelligence for classrooms.** Code Replay turns raw editor behavior into intervention signals — so a teacher sees who is stuck _right now_, and a parent sees how their child grew this session.
+**Editor intelligence for classrooms.** EduSight turns raw editor behavior into intervention signals — so a teacher sees who is stuck _right now_, and a parent sees how their child grew this session.
 
 <p>
   <img alt="Vanilla JS" src="https://img.shields.io/badge/vanilla-JS-f7df1e?logo=javascript&logoColor=000">
@@ -12,11 +12,11 @@ This is a portfolio demo, not a real product. All people and data are invented. 
 
 ### Every incident is a moment you can inspect
 
-Hover any entry in the **Session Storyline** and the editor time-travels to that exact keystroke — the matching line lights up, the playhead jumps, and the signal chip highlights. The narrative and the evidence stay linked.
+Hover or focus any entry in the **Session Storyline** and the editor time-travels to that exact keystroke — the matching line lights up, the playhead jumps, and the signal chip highlights. The narrative and the evidence stay linked.
 
 ![Hovering the session storyline previews the exact editor moment](docs/assets/session-storyline.gif)
 
-<!--![Code Replay teacher dashboard](docs/assets/teacher-dashboard.png)-->
+![EduSight teacher dashboard](docs/assets/teacher-dashboard.png)
 
 ---
 
@@ -24,7 +24,7 @@ Hover any entry in the **Session Storyline** and the editor time-travels to that
 
 Kids can produce correct-looking code without understanding it — pasting from an AI chat, guessing blindly after an error, or spamming _Run_ until a green checkmark appears. A finished file hides all of that. The _keystrokes_ don't.
 
-Code Replay replays a coding session from lightweight telemetry and reads the same evidence two ways: **operationally for teachers**, and as **progression evidence for parents**.
+EduSight replays a coding session from lightweight telemetry and reads the same evidence two ways: **operationally for teachers**, and as **progression evidence for parents**.
 
 ## Two lenses, one session
 
@@ -79,7 +79,7 @@ npm test
 edusight/
 ├─ index.html            # home page with a live replay
 ├─ demo.html             # four replays, plus one of your own typing
-├─ original.html         # first version: teacher and parent views
+├─ original.html         # dashboard: teacher and parent views
 ├─ replay.css            # styles for the home page and demo
 ├─ css/                  # brand + base styles
 ├─ js/
