@@ -1,6 +1,8 @@
-# EduSight
+# Code Replay
 
-**Editor intelligence for classrooms.** EduSight turns raw editor behavior into intervention signals — so a teacher sees who is stuck _right now_, and a parent sees how their child grew this session.
+This is a portfolio demo, not a real product. All people and data are invented. It was first called EduSight; that version is kept in `original.html`.
+
+**Editor intelligence for classrooms.** Code Replay turns raw editor behavior into intervention signals — so a teacher sees who is stuck _right now_, and a parent sees how their child grew this session.
 
 <p>
   <img alt="Vanilla JS" src="https://img.shields.io/badge/vanilla-JS-f7df1e?logo=javascript&logoColor=000">
@@ -14,7 +16,7 @@ Hover any entry in the **Session Storyline** and the editor time-travels to that
 
 ![Hovering the session storyline previews the exact editor moment](docs/assets/session-storyline.gif)
 
-<!--![EduSight teacher dashboard](docs/assets/teacher-dashboard.png)-->
+<!--![Code Replay teacher dashboard](docs/assets/teacher-dashboard.png)-->
 
 ---
 
@@ -22,7 +24,7 @@ Hover any entry in the **Session Storyline** and the editor time-travels to that
 
 Kids can produce correct-looking code without understanding it — pasting from an AI chat, guessing blindly after an error, or spamming _Run_ until a green checkmark appears. A finished file hides all of that. The _keystrokes_ don't.
 
-EduSight replays a coding session from lightweight telemetry and reads the same evidence two ways: **operationally for teachers**, and as **progression evidence for parents**.
+Code Replay replays a coding session from lightweight telemetry and reads the same evidence two ways: **operationally for teachers**, and as **progression evidence for parents**.
 
 ## Two lenses, one session
 
@@ -68,18 +70,24 @@ npm run serve   # python3 -m http.server 8000
 Run the engine tests:
 
 ```bash
-npm test        # node js/engine.test.js
+npm test
 ```
 
 ## Project structure
 
 ```
 edusight/
-├─ index.html            # single-page app
+├─ index.html            # home page with a live replay
+├─ demo.html             # four replays, plus one of your own typing
+├─ original.html         # first version: teacher and parent views
+├─ replay.css            # styles for the home page and demo
 ├─ css/                  # brand + base styles
 ├─ js/
 │  ├─ engine.js          # diagnostic functions (pure)
-│  ├─ engine.test.js     # assertion-based tests
+│  ├─ replay.js          # turns a session into frames and one finding (pure)
+│  ├─ player.js          # draws the replay
+│  ├─ recorder.js        # records typing and runs it in a worker
+│  ├─ *.test.js          # assertion-based tests
 │  ├─ teacher.js         # teacher dashboard view
 │  └─ parent.js          # parent portal view
 ├─ data/sessions/        # sample telemetry sessions
