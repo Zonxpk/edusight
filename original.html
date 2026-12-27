@@ -69,10 +69,6 @@
               teacher or as a parent.
             </p>
           </div>
-          <svg class="eyes" id="eyes" viewBox="0 0 220 112" aria-hidden="true">
-            <path d="M30 8C6 30 6 82 30 104M78 8c24 22 24 74 0 96M142 8c-24 22-24 74 0 96M190 8c24 22 24 74 0 96" />
-            <g><circle cx="54" cy="56" r="19" /><circle cx="166" cy="56" r="19" /></g>
-          </svg>
         </header>
 
         <div class="header-metrics" id="header-metrics"></div>
@@ -1146,22 +1142,6 @@
         renderInsights();
         renderCode();
         bindEvents();
-        watchPointer();
-      }
-
-      // The bracket eyes follow the pointer.
-      function watchPointer() {
-        const eyes = document.getElementById("eyes");
-        const pupils = eyes.querySelector("g");
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        addEventListener("pointermove", (event) => {
-          const box = eyes.getBoundingClientRect();
-          const dx = event.clientX - (box.left + box.width / 2);
-          const dy = event.clientY - (box.top + box.height / 2);
-          const reach = Math.min(1, Math.hypot(dx, dy) / 160);
-          const angle = Math.atan2(dy, dx);
-          pupils.style.transform = `translate(${Math.cos(angle) * reach * 9}px, ${Math.sin(angle) * reach * 13}px)`;
-        }, { passive: true });
       }
 
       init();
