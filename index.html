@@ -6,28 +6,28 @@
 <meta name="description" content="A portfolio demo that replays a coding exercise and finds the paste, the panic or the real fix. Not a real product.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%230B132B'/%3E%3Cpath d='M8 7l9 5-9 5z' fill='%23A78BFA'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="replay.css">
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:end;padding:14px 0 28px}h1{font-size:clamp(44px,5.9vw,66px)}.top p.sub{color:var(--muted);margin-bottom:16px}.top .demo-note{margin-top:12px}
 .class{padding:130px 0 120px}.class h2{max-width:800px}.class .lead{font-size:19px;color:var(--muted);max-width:620px;margin:16px 0 34px}
-.rules{background:var(--night);color:#fff;padding:110px 0}.rules .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}.rules p{color:#b4c0de}.rules h2+p{margin-top:18px;max-width:380px}
-.rule{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:26px 0;border-top:1px solid #ffffff2b}.rule>b{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--c)}.rule h3{font-size:21px;margin-bottom:4px}
-.turn{padding:120px 0;text-align:center}.turn p{font-size:19px;color:var(--muted);max-width:560px;margin:16px auto 28px}.type{font:500 clamp(18px,3.2vw,38px)/1.3 var(--mono);margin-bottom:36px}.type u{text-decoration:none;background:#ddd6fe;border-radius:6px;padding:2px 8px}
-.faq{padding:0 0 110px}.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:50px}details{border-top:1px solid #cbd5e1}details:last-child{border-bottom:1px solid #cbd5e1}summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;padding:18px 34px 18px 0;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;line-height:1.2}details[open] summary::after{content:"–"}details p{color:var(--muted);padding:0 30px 20px 0;max-width:600px}
+.rules{background:var(--night);color:#fff;padding:110px 0}.rules .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}.rules p{color:var(--lilac)}.rules h2+p{margin-top:18px;max-width:380px}
+.rules h2{color:#fff}.rule{display:grid;grid-template-columns:104px 130px minmax(0,1fr);align-items:center;gap:22px;padding:18px 24px 18px 18px;border-radius:28px;background:var(--c);color:var(--ink)}.rule+.rule{margin-top:14px}.rule img{display:block;width:104px;height:auto}.rule p{color:var(--ink)}.rule>b{font:400 42px/1 var(--fat)}.rule h3{font-size:21px;margin-bottom:4px}
+.turn{padding:120px 0;text-align:center}.turn p{font-size:19px;color:var(--muted);max-width:560px;margin:16px auto 28px}.type{font:500 clamp(18px,3.2vw,38px)/1.3 var(--mono);margin-bottom:36px}.type u{text-decoration:none;background:var(--butter);border-radius:6px;padding:2px 8px}
+.faq{padding:0 0 110px}.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:50px}details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;padding:18px 34px 18px 0;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;line-height:1.2}details[open] summary::after{content:"–"}details p{color:var(--muted);padding:0 30px 20px 0;max-width:600px}
 @media(max-width:860px){.top{grid-template-columns:1fr;gap:18px;padding-bottom:24px}.class,.turn{padding:80px 0}.rules{padding:76px 0}.rules .wrap,.faq .wrap{grid-template-columns:1fr;gap:34px}.faq{padding-bottom:76px}}
-@media(max-width:560px){.rule{grid-template-columns:1fr;gap:10px}}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 24px 50px -30px #0b132b55,0 0 0 1px #dde4ef;transition:transform .2s}.card:hover{transform:translateY(-3px)}
-.card .shot{background:var(--night);color:#d5def5;font:15px/1.65 var(--mono);padding:18px 0 0;height:264px;display:flex;flex-direction:column;overflow:hidden}.card .who{display:flex;justify-content:space-between;font:700 16px/1.4 "Plus Jakarta Sans",sans-serif;color:#fff;padding:0 24px 12px}.card .who em{font-style:normal;color:var(--c)}
-.card .ln{padding:0 24px;white-space:pre;overflow:hidden;text-overflow:ellipsis;flex:none;min-height:25px}.card .ln.m{background:color-mix(in srgb,var(--k) 24%,transparent);box-shadow:inset 4px 0 var(--k)}.card .ln.say{color:#fbbf24}.card .bar{position:relative;height:16px;margin:auto 24px 18px;border-radius:5px;background:#1d2947;flex:none}.card .bar i{position:absolute;top:0;bottom:0;min-width:5px;border-radius:4px;background:var(--c)}
-.card .say2{padding:20px 24px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}.card .say2 b{font-size:38px;letter-spacing:-.05em;line-height:1;white-space:nowrap}.card .say2 p{font-size:15px;line-height:1.4;color:var(--muted)}.card .say2 strong{grid-column:1/-1;font-size:17px;padding-top:12px}
+@media(max-width:560px){.rule{grid-template-columns:72px minmax(0,1fr);gap:8px 14px}.rule img{width:72px}.rule>div{grid-column:1/-1;padding-left:6px}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s}.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card .shot{background:var(--night);color:#f3eeff;font:15px/1.65 var(--mono);padding:18px 0 0;height:264px;display:flex;flex-direction:column;overflow:hidden}.card .who{display:flex;justify-content:space-between;font:700 16px/1.4 "Plus Jakarta Sans",sans-serif;color:#fff;padding:0 24px 12px}.card .who em{font-style:normal;color:var(--c)}
+.card .ln{padding:0 24px;white-space:pre;overflow:hidden;text-overflow:ellipsis;flex:none;min-height:25px}.card .ln.m{background:color-mix(in srgb,var(--k) 24%,transparent);box-shadow:inset 4px 0 var(--k)}.card .ln.say{color:var(--butter)}.card .bar{position:relative;height:16px;margin:auto 24px 18px;border-radius:5px;background:var(--night-2);flex:none}.card .bar i{position:absolute;top:0;bottom:0;min-width:5px;border-radius:4px;background:var(--c)}
+.card .say2{padding:20px 24px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}.card .say2 b{font:400 40px/1 var(--fat);white-space:nowrap}.card .say2 p{font-size:15px;line-height:1.4;color:var(--muted)}.card .say2 strong{grid-column:1/-1;font-size:17px;padding-top:12px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.card .shot{font-size:13px;height:250px}}
 </style>
 </head>
 <body>
 <main>
 <div class="wrap">
-  <nav class="nav" aria-label="Main"><a class="name" href="index.html">EduSight</a><a class="link" href="#how">How it works</a><a class="btn dark small" href="demo.html">Try the demo</a></nav>
+  <nav class="nav" aria-label="Main"><a class="name" href="index.html">EduSight</a><a class="link" href="original.html">Dashboard</a><a class="link" href="#how">How it works</a><a class="btn dark small" href="demo.html">Try the demo</a></nav>
   <div class="top"><h1>See how the code got there.</h1><div><p class="sub">Replay a coding exercise and find the paste, the panic or the real fix. Then know what to ask.</p><button class="btn" id="go">Replay a lesson</button><p class="demo-note">Portfolio demo, not a real product. All people and data are invented.</p></div></div>
   <div class="player"><div class="tabs" id="tabs" role="group" aria-label="Student"></div><div id="player"></div></div>
 </div>
@@ -35,9 +35,9 @@
 <section class="class"><div class="wrap"><h2>A finished file hides the hard part.</h2><p class="lead">Four students, one short exercise. Each replay stops at the moment worth talking about.</p><div class="cards" id="cards"></div></div></section>
 
 <section class="rules" id="how"><div class="wrap"><div><h2>Three signals you can check.</h2><p>No score from a black box. Each signal is one plain rule, and it only tells you where to look.</p></div><div>
-  <div class="rule" style="--c:#A78BFA"><b>Paste</b><div><h3>A lot of code in no time</h3><p>More than 40 characters arrive in under 10 milliseconds.</p></div></div>
-  <div class="rule" style="--c:#F472B6"><b>Panic</b><div><h3>Everything goes after an error</h3><p>The whole file is deleted within 3 seconds of a failed run.</p></div></div>
-  <div class="rule" style="--c:#F59E0B"><b>Loop</b><div><h3>Guessing, not reading</h3><p>Three runs inside a minute, with fewer than 3 characters changed each time.</p></div></div>
+  <div class="rule" style="--c:#ff9fdc"><img src="img/paste.svg" alt="" width="124" height="124"><b>Paste</b><div><h3>A lot of code in no time</h3><p>More than 40 characters arrive in under 10 milliseconds.</p></div></div>
+  <div class="rule" style="--c:#ff7a5c"><img src="img/panic.svg" alt="" width="124" height="124"><b>Panic</b><div><h3>Everything goes after an error</h3><p>The whole file is deleted within 3 seconds of a failed run.</p></div></div>
+  <div class="rule" style="--c:#ffd52e"><img src="img/loop.svg" alt="" width="124" height="124"><b>Loop</b><div><h3>Guessing, not reading</h3><p>Three runs inside a minute, with fewer than 3 characters changed each time.</p></div></div>
 </div></div></section>
 
 <section class="turn"><div class="wrap"><p class="type" aria-hidden="true">sum += <u>your code here</u></p><h2>Now replay yourself.</h2><p>Solve a small exercise in your browser, then watch how you did it. Try pasting the answer. It will notice.</p><a class="btn" href="demo.html#you">Record my own replay</a></div></section>

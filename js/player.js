@@ -3,7 +3,7 @@ import { track, frame, COLORS } from './replay.js';
 const PLAY = '<svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M2 1.500 17 10 2 18.500z"/></svg>', PAUSE = '<svg width="16" height="18" fill="currentColor" aria-hidden="true"><rect width="5" height="18" rx="1.500"/><rect x="11" width="5" height="18" rx="1.500"/></svg>';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const escape = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-export const LOGO = '<svg width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#0B132B"/><path d="M8 7l9 5-9 5z" fill="#A78BFA"/></svg>';
+export const LOGO = '<svg width="44" height="32" viewBox="0 0 44 32" aria-hidden="true"><path d="M13 3C3 9 3 23 13 29M31 3c10 6 10 20 0 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="16" r="7" fill="currentColor"/></svg>';
 export const NOTE = 'Portfolio demo, not a real product. All people and data are invented.';
 
 export function mini(session, length) {

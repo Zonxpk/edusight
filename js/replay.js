@@ -1,7 +1,7 @@
 // Turns a recorded session into something you can watch. No DOM access.
 import { detectPasteShockwave, detectBackspaceCascade, detectInfiniteLoop, earnsResilientDebugger } from './engine.js';
 
-export const COLORS = { typed: '#7c8bb8', paste: '#A78BFA', error: '#F59E0B', good: '#10B981', gone: '#F472B6' };
+export const COLORS = { typed: '#a796cf', paste: '#ff9fdc', error: '#ffb020', good: '#4fdc9a', gone: '#ff5a36' };
 const seconds = ms => `${+(ms / 1000).toFixed(1)} s`;
 const longSeconds = ms => { const s = +(ms / 1000).toFixed(1); return `${s} ${s === 1 ? 'second' : 'seconds'}`; };
 

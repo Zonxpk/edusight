@@ -7,7 +7,7 @@
     <meta name="description" content="EduSight, student monitoring for a coding academy. Replay a coding session, then read it as a teacher or as a parent. Portfolio demo with invented data." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css"
@@ -15,13 +15,12 @@
     <link rel="stylesheet" href="css/root.css" />
   </head>
   <body>
-    <div class="app">
+    <div class="app" data-view="teacher">
       <aside class="sidebar">
         <a class="brand" href="original.html" aria-label="EduSight">
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="currentColor" />
-            <path d="M7 9h9M7 14h5M7 19h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
-            <circle cx="19.5" cy="16.5" r="3.4" fill="#7ee0c3" />
+          <svg viewBox="0 0 44 32" aria-hidden="true">
+            <path d="M13 3C3 9 3 23 13 29M31 3c10 6 10 20 0 26" />
+            <circle cx="22" cy="16" r="7" />
           </svg>
           <span>EduSight</span>
         </a>
@@ -41,6 +40,21 @@
           <a href="#evidence">Evidence</a>
         </nav>
 
+        <a
+          class="button-secondary"
+          href="https://zonxpk.github.io"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Zonxpk, opens the portfolio in a new tab"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              ></path>
+            </svg>
+          <span>Zonxpk</span>
+        </a>
+
         <p class="side-note">
           Portfolio demo, not a real product. All people and data are invented.
         </p>
@@ -49,26 +63,16 @@
       <main class="page">
         <header class="page-header">
           <div class="header-copy">
-            <h1>Student A, 10:12 session</h1>
+            <h1>Student A vs.&nbsp;fib(<span class="gap">)</span></h1>
             <p>
-              Watch the code being built, then read the same session as a
+              Three crashes, one win. Rewind the session, then read it as a
               teacher or as a parent.
             </p>
           </div>
-          <a
-            class="button-secondary"
-            href="https://zonxpk.github.io"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Zonxpk, opens the portfolio in a new tab"
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-                ></path>
-              </svg>
-            <span>Zonxpk</span>
-          </a>
+          <svg class="eyes" id="eyes" viewBox="0 0 220 112" aria-hidden="true">
+            <path d="M30 8C6 30 6 82 30 104M78 8c24 22 24 74 0 96M142 8c-24 22-24 74 0 96M190 8c24 22 24 74 0 96" />
+            <g><circle cx="54" cy="56" r="23" /><circle cx="166" cy="56" r="23" /></g>
+          </svg>
         </header>
 
         <div class="header-metrics" id="header-metrics"></div>
@@ -286,6 +290,16 @@
         ],
       };
 
+      // Which sticker stands for each signal, story moment and chart bar.
+      const STICKERS = {
+        paste: "paste", panic: "panic", loop: "loop", recover: "recover",
+        start: "start", setback: "setback", rethink: "rethink", finish: "finish",
+        Paste: "paste", Delete: "panic", Retries: "loop",
+        Confidence: "start", Setback: "setback", Reflection: "rethink",
+      };
+      const sticker = (key) =>
+        `<img class="sticker" src="img/${STICKERS[key]}.svg" alt="" width="124" height="124" />`;
+
       const state = {
         frames: [],
         playhead: 0,
@@ -455,8 +469,8 @@
         const teacherHero = {
           badge: "Intervention alert",
           badgeTone: "warning",
-          title: "Trial & Error Flagger triggered",
-          copy: "Three runs landed inside 60 seconds with only tiny code changes. The student is likely nudging symbols around instead of tracing the program logic.",
+          title: "Run. Crash. Nudge. Repeat.",
+          copy: "Three runs landed inside 60 seconds with only tiny code changes. The code is getting nudged, not read.",
           meta: [
             { label: "Run burst", value: "3 in 60s" },
             { label: "Edit delta", value: "1 line a run" },
@@ -467,8 +481,8 @@
         const parentHero = {
           badge: "Progress narrative",
           badgeTone: "progress",
-          title: "Your child stayed with the problem longer than last session.",
-          copy: `They hit ${metrics.totalErrors} execution errors, but kept repairing the code and reached a working solution. Average reflection time before a repair was ${Math.round(metrics.averageDebugPauseMs / 1000)} seconds.`,
+          title: "Your child argued with a computer and won.",
+          copy: `It crashed ${metrics.totalErrors} times. They stayed with it longer than last session, thought for about ${Math.round(metrics.averageDebugPauseMs / 1000)} seconds before each repair, and got it working.`,
           meta: [
             {
               label: "Resilience score",
@@ -490,7 +504,7 @@
               scoreKicker: "Intervention priority",
               scoreValue: "High",
               scoreNote:
-                "Two high-risk behaviors appeared before the student recovered: blind retries and panic deletion.",
+                "Two loud signals before the recovery: blind retries and a panic delete.",
               scoreTrend: "Step in before the next run",
             },
             story: [
@@ -499,46 +513,46 @@
                 frame: 0,
                 line: 1,
                 time: "10:12",
-                color: "#d9a214",
+                color: "#ffd52e",
                 title: "Paste shockwave",
-                summary: `A ${metrics.pasteCharacters}-character block appeared instantly, suggesting copied structure instead of typed reasoning.`,
+                summary: `${metrics.pasteCharacters} characters landed at once. Nobody types that fast.`,
               },
               {
                 id: "panic",
                 frame: 2,
                 line: 3,
                 time: "10:14",
-                color: "#d64545",
+                color: "#ff5a36",
                 title: "Panic indicator",
                 summary:
-                  "Within 3 seconds of an error, an entire loop block vanished. The student likely did not understand the compiler message.",
+                  "A crash, then the whole loop was gone within 3 seconds. The error message probably never got read.",
               },
               {
                 id: "loop",
                 frame: 6,
                 line: 4,
                 time: "10:15",
-                color: "#e07b39",
+                color: "#ff9fdc",
                 title: "Trial & error loop",
                 summary:
-                  "Repeated runs happened with near-identical snapshots, which points to guesswork rather than debugging.",
+                  "Run, crash, tiny change, run again. That is guessing with extra steps.",
               },
               {
                 id: "recover",
                 frame: 7,
                 line: 4,
                 time: "10:17",
-                color: "#1f9d6b",
+                color: "#4fdc9a",
                 title: "Recovery edit",
                 summary:
-                  "A slower, more deliberate indentation fix finally aligned the loop and led toward a valid result.",
+                  "One slow, careful indent. The loop lined up and the code worked.",
               },
             ],
             chartBars: [
-              { label: "Paste", value: 62, color: "#d9a214" },
-              { label: "Delete", value: 78, color: "#d64545" },
-              { label: "Retries", value: 70, color: "#e07b39" },
-              { label: "Recovery", value: 44, color: "#1f9d6b" },
+              { label: "Paste", value: 62, color: "#ffd52e" },
+              { label: "Delete", value: 78, color: "#ff5a36" },
+              { label: "Retries", value: 70, color: "#ff9fdc" },
+              { label: "Recovery", value: 44, color: "#4fdc9a" },
             ],
             metrics: [
               {
@@ -574,7 +588,7 @@
                 line: 4,
                 title: "Repeated failed runs",
                 summary:
-                  "The same NameError pattern persisted across multiple executions with almost no semantic change.",
+                  "NameError, IndentationError, NameError. Three crashes, about one line changed each time.",
               },
               {
                 id: "ev-delete",
@@ -582,7 +596,7 @@
                 line: 3,
                 title: "Delete after failure",
                 summary:
-                  "A full logical block disappeared almost immediately after the first compiler message.",
+                  "The whole loop left right after the first error message arrived.",
               },
               {
                 id: "ev-paste",
@@ -590,7 +604,7 @@
                 line: 1,
                 title: "Large paste arrival",
                 summary:
-                  "The initial solution skeleton entered in one burst instead of being assembled incrementally.",
+                  "A full function, already indented, showed up in one go.",
               },
             ],
           },
@@ -612,47 +626,47 @@
                 frame: 0,
                 line: 1,
                 time: "10:12",
-                color: "#3b82c4",
+                color: "#5cc8ff",
                 title: "Started confidently",
                 summary:
-                  "The student began with a full idea of the solution, even though some of it still needed understanding.",
+                  "Walked in with a whole solution on the first move. Bold.",
               },
               {
                 id: "setback",
                 frame: 2,
                 line: 3,
                 time: "10:14",
-                color: "#d9a214",
+                color: "#ffd52e",
                 title: "Hit a setback",
                 summary:
-                  "An error led to a sudden reset, showing a moment of uncertainty instead of steady debugging.",
+                  "The code crashed, so the loop got thrown out. Every programmer has done this.",
               },
               {
                 id: "rethink",
                 frame: 7,
                 line: 4,
                 time: "10:17",
-                color: "#1b9aa0",
+                color: "#ff9fdc",
                 title: "Paused to rethink",
                 summary:
-                  "A much longer pause appeared before the next edit, which suggests more careful reasoning.",
+                  "Stopped poking, started thinking. This was the longest pause of the session.",
               },
               {
                 id: "finish",
                 frame: 8,
                 line: 5,
                 time: "10:18",
-                color: "#1f9d6b",
+                color: "#4fdc9a",
                 title: "Recovered independently",
                 summary:
-                  "The student eventually repaired the loop and reached a working answer without outside intervention.",
+                  "Fixed the loop and got a working answer, with no outside help.",
               },
             ],
             chartBars: [
-              { label: "Confidence", value: 54, color: "#3b82c4" },
-              { label: "Setback", value: 68, color: "#d9a214" },
-              { label: "Reflection", value: 76, color: "#1b9aa0" },
-              { label: "Recovery", value: 82, color: "#1f9d6b" },
+              { label: "Confidence", value: 54, color: "#5cc8ff" },
+              { label: "Setback", value: 68, color: "#ffd52e" },
+              { label: "Reflection", value: 76, color: "#ff9fdc" },
+              { label: "Recovery", value: 82, color: "#4fdc9a" },
             ],
             metrics: [
               {
@@ -754,19 +768,19 @@
           {
             label: "Paste Shockwave",
             title: `${metrics.pasteCharacters} characters in one burst`,
-            copy: "A large structural block appeared instantly, which often suggests AI or peer copying.",
+            copy: "A whole function in one go. Maybe copied, so it is worth asking.",
           },
           {
             label: "Panic Indicator",
             title: metrics.panicIndicator
               ? "Triggered within 3 seconds"
               : "Not triggered",
-            copy: "The loop block was erased immediately after a compiler error instead of being debugged.",
+            copy: "The code crashed, so the loop got deleted. Problem solved, sort of.",
           },
           {
             label: "Resilience Score",
             title: `${metrics.resilienceScore} and rising`,
-            copy: "After early guesswork, the student slowed down and made the repair that mattered.",
+            copy: "Lots of guessing, then one slow edit that did the job.",
           },
         ];
 
@@ -793,7 +807,7 @@
                   item.id === "rethink"
                 ? "progress"
                 : "warning";
-          return `<button class="event-chip" data-event-id="${item.id}" data-frame="${item.frame}" data-line="${item.line}" data-tone="${tone}">${item.title}</button>`;
+          return `<button class="event-chip" data-event-id="${item.id}" data-frame="${item.frame}" data-line="${item.line}" data-tone="${tone}">${sticker(item.id)}${item.title}</button>`;
         });
 
         document.getElementById("timeline-markers").innerHTML =
@@ -871,6 +885,7 @@
             </div>
             <div class="hero-state">${state.activeTab === "teacher" ? "Needs teacher attention" : "Visible progress arc"}</div>
           </div>
+          ${sticker(state.activeTab === "teacher" ? "loop" : "finish")}
           <p class="hero-copy">${hero.copy}</p>
           <div class="hero-meta">
             ${hero.meta
@@ -895,7 +910,7 @@
           .map(
             (item) => `
         <button class="story-item previewable" data-frame="${item.frame}" data-line="${item.line}" data-event-id="${item.id}">
-          <span class="story-dot" style="background:${item.color}"></span>
+          ${sticker(item.id)}
           <span class="story-copy">
             <strong>${item.title}</strong>
             <span>${item.summary}</span>
@@ -925,7 +940,7 @@
             (item) => `
         <div class="chart-bar-group">
           <div class="chart-bar-track">
-            <div class="chart-bar" style="height:${item.value}%; background:${item.color}"><span>${item.value}</span></div>
+            <div class="chart-bar" style="height:${item.value}%; background:${item.color}">${sticker(item.label === "Recovery" ? (state.activeTab === "teacher" ? "recover" : "finish") : item.label)}<span>${item.value}</span></div>
           </div>
           <div class="chart-label">${item.label}</div>
         </div>
@@ -1072,6 +1087,7 @@
 
       function setActiveTab(tab) {
         state.activeTab = tab;
+        document.querySelector(".app").dataset.view = tab;
         document
           .getElementById("tab-teacher")
           .setAttribute("aria-selected", String(tab === "teacher"));
@@ -1130,6 +1146,22 @@
         renderInsights();
         renderCode();
         bindEvents();
+        watchPointer();
+      }
+
+      // The bracket eyes follow the pointer.
+      function watchPointer() {
+        const eyes = document.getElementById("eyes");
+        const pupils = eyes.querySelector("g");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        addEventListener("pointermove", (event) => {
+          const box = eyes.getBoundingClientRect();
+          const dx = event.clientX - (box.left + box.width / 2);
+          const dy = event.clientY - (box.top + box.height / 2);
+          const reach = Math.min(1, Math.hypot(dx, dy) / 160);
+          const angle = Math.atan2(dy, dx);
+          pupils.style.transform = `translate(${Math.cos(angle) * reach * 13}px, ${Math.sin(angle) * reach * 22}px)`;
+        }, { passive: true });
       }
 
       init();
